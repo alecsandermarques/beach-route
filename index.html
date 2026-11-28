@@ -40,8 +40,8 @@ tailwind.config = { theme: { extend: {
             sand:"#fdf9f4", "sand-2":"#f7efe5", "sand-3":"#f2dfcc", taupe:"#6c5b4d", ink:"#1c1c18", muted:"#5b5f66", ok:"#2f7d5b" },
   fontFamily: { serif:["Playfair Display","serif"], sans:["Plus Jakarta Sans","sans-serif"] } } } };
 </script>
-<link rel="stylesheet" href="styles.css?v=4"/>
-<script src="config.js?v=4"></script>
+<link rel="stylesheet" href="styles.css?v=5"/>
+<script src="config.js?v=5"></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"LodgingBusiness","name":"Beach Route Canas","image":"https://alecsandermarques.github.io/beach-route/img/og.jpg","url":"https://alecsandermarques.github.io/beach-route/","telephone":"+55 48 99133-7746",
 "address":{"@type":"PostalAddress","streetAddress":"R. Hypólito Gregório Pereira, 595","addressLocality":"Florianópolis","addressRegion":"SC","addressCountry":"BR"},
@@ -350,15 +350,12 @@ tailwind.config = { theme: { extend: {
       </div>
       <aside class="book-right">
         <!-- hóspedes -->
-        <div class="rounded-2xl border border-black/10 divide-y divide-black/10 mb-5" id="guestsBox">
-          <div class="flex justify-between items-center p-4"><div><b>Adultos</b><p class="text-xs text-muted">13 anos ou mais</p></div><div class="stepper"><button data-g="ad" data-d="-1">−</button><span data-gv="ad">2</span><button data-g="ad" data-d="1">+</button></div></div>
-          <div class="flex justify-between items-center p-4"><div><b>Crianças</b><p class="text-xs text-muted">2 a 12 anos</p></div><div class="stepper"><button data-g="cr" data-d="-1">−</button><span data-gv="cr">0</span><button data-g="cr" data-d="1">+</button></div></div>
-          <div class="flex justify-between items-center p-4"><div><b>Bebês</b><p class="text-xs text-muted">menos de 2 · não contam</p></div><div class="stepper"><button data-g="bb" data-d="-1">−</button><span data-gv="bb">0</span><button data-g="bb" data-d="1">+</button></div></div>
-        </div>
+        <div class="guests mb-5" id="guestsBox"></div>
         <!-- resumo -->
         <div id="summary"></div>
       </aside>
     </div>
+    <div id="bookStep" class="book-step hidden"></div>
     <div id="bookFoot" class="book-foot"></div>
   </div>
 </div>
@@ -395,6 +392,6 @@ tailwind.config = { theme: { extend: {
 </div>
 
 <div id="toast" class="toast"></div>
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>

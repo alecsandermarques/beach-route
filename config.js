@@ -44,12 +44,18 @@ window.POUSADA = {
 
   // ---------------------------------------------------------------
   // MOTOR DE RESERVA
+  //  "citin"     -> disponibilidade, diárias e total REAIS do Citin + pré-reserva no site
+  //                (precisa da API em api/ publicada e da chave do Citin; ver docs)
   //  "whatsapp"  -> envia pedido com datas, hóspedes e total estimado (funciona hoje)
   //  "cloudbeds" -> igual docerecanto.com.br
   //  "seazone"   -> igual vistasdeanita.com.br (precisa ser gerido pela Seazone)
   //  "custom"    -> URL com {checkin} {checkout} {adultos} {criancas} {unidade}
   // ---------------------------------------------------------------
   motor: "whatsapp",
+  citin: {
+    api: "",                                   // URL do Worker, ex.: https://beach-route-api.<conta>.workers.dev/v1
+    acomodacoes: { cobertura: "", apartamento: "" }, // ids acm_… (Citin → Configurações → Integrações)
+  },
   cloudbeds: { codigo: "XXXXXX", host: "hotels.cloudbeds.com" },
   customUrl: "",
 };
