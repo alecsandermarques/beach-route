@@ -1,0 +1,152 @@
+{
+  "versao": 1,
+  "geral": {
+    "nome": "Beach Route",
+    "tagline": "Canasvieiras · Floripa",
+    "cidade": "Canasvieiras, Florianópolis/SC",
+    "whatsapp": "5548991337746",
+    "instagram": "https://www.instagram.com/beachroutefloripa/",
+    "instagramUsuario": "@beachroutefloripa",
+    "endereco": "R. Hypólito Gregório Pereira, 595 — Canasvieiras, Florianópolis/SC",
+    "mapsEmbed": "https://www.google.com/maps?q=R.+Hyp%C3%B3lito+Greg%C3%B3rio+Pereira,+595+-+Canasvieiras,+Florian%C3%B3polis+-+SC&output=embed",
+    "distanciaPraia": "Poucos passos",
+    "checkin": "14h",
+    "checkout": "11h",
+    "avaliacao": { "nota": 4.9, "total": 87, "fonte": "Airbnb e Google" }
+  },
+  "textos": {
+    "hero_foto": "img/b02.jpg",
+    "hero_kicker": "Pousada Beach Route · Canasvieiras",
+    "hero_titulo": "Sua base perfeita\n*em Floripa*.",
+    "hero_sub": "Apartamentos a poucos passos da praia de Canasvieiras. Reserve **direto com a Eliane e o Anderson**, sem taxa.",
+    "acom_eyebrow": "Escolha o seu",
+    "acom_titulo": "Apartamentos aconchegantes,\n*cuidados como se fossem nossos.*",
+    "acom_sub": "Opções de 1 e 2 quartos para casais e famílias, todas com cozinha completa. A queridinha? A **cobertura com terraço e rede**.",
+    "umquarto_titulo": "Viajando a dois?",
+    "umquarto_texto": "Também temos **apartamentos de 1 quarto** (Standard e Deluxe) com cozinha completa e cama de casal.",
+    "comparativo_titulo": "Qual é o ideal para você?",
+    "direta_titulo": "Mesmo apê.\n*Preço melhor.*",
+    "direta_texto": "Nas plataformas você paga a taxa de serviço delas. Aqui o valor vai direto para quem cuida do seu apartamento: a Eliane e o Anderson.",
+    "anfitrioes_foto": "img/b14.jpg",
+    "anfitrioes_nomes": "Anderson & Eliane",
+    "anfitrioes_titulo": "Aqui você não é só hóspede. *É da família.*",
+    "anfitrioes_texto": "A Beach Route é tocada pelo **Anderson** e pela **Eliane**, que recebem cada hóspede pessoalmente. Precisa de dica de praia, restaurante ou passeio em Floripa? É só chamar — eles adoram ajudar.",
+    "anfitrioes_botao": "Falar com a Eliane",
+    "avaliacoes_titulo": "Quem vem, *volta*.",
+    "terraco_foto": "img/b19.jpg",
+    "terraco_eyebrow": "O terraço da cobertura",
+    "terraco_titulo": "Seu fim de tarde *já tem lugar marcado*.",
+    "terraco_texto": "Rede, brisa do mar e o céu mudando de cor. Um terraço inteiro só para você, no topo do prédio.",
+    "terraco_botao": "Quero a cobertura",
+    "comodidades_titulo": "Chegue só com a *roupa de praia*.",
+    "local_titulo": "No coração de Canasvieiras. *Pertinho do mar.*",
+    "faq_titulo": "Antes de reservar",
+    "cta_eyebrow": "Poucas unidades, muita procura",
+    "cta_titulo": "Quando o verão lota, *lota*.",
+    "cta_texto": "Veja agora as datas livres e o preço final da sua estadia — leva menos de um minuto.",
+    "rodape_texto": "Pousada e apartamentos de temporada a poucos passos da praia de Canasvieiras.",
+    "rodape_extra": "Também em **Cachoeira do Bom Jesus** — consulte pelo WhatsApp."
+  },
+  "destaques_topo": ["Sem taxa de plataforma", "Estacionamento", "Atendimento direto pelo WhatsApp"],
+  "beneficios": [
+    { "icone": "savings", "titulo": "Economize ~{taxa}%", "texto": "Sem a taxa de serviço cobrada pelas plataformas de reserva." },
+    { "icone": "support_agent", "titulo": "Fale com os anfitriões", "texto": "Dúvidas, horários e pedidos especiais resolvidos na hora pelo WhatsApp." },
+    { "icone": "payments", "titulo": "Pix ou cartão", "texto": "Sinal para garantir as datas e o restante antes do check-in." },
+    { "icone": "explore", "titulo": "Dicas de quem é local", "texto": "Praias, restaurantes e passeios em Floripa indicados pelos anfitriões." }
+  ],
+  "unidades": {
+    "cobertura": {
+      "nome": "Cobertura com terraço",
+      "curto": "Cobertura",
+      "tag": "Mais pedida",
+      "hospedes": 5,
+      "descricao": "No topo do prédio, com terraço privativo, rede e vista para o mar e para a cidade. Dois quartos com ar-condicionado, sala com sofá-cama e cozinha equipada.",
+      "chips": [
+        { "icone": "group", "texto": "até 5" },
+        { "icone": "bed", "texto": "2 quartos" },
+        { "icone": "deck", "texto": "terraço privativo" },
+        { "icone": "water", "texto": "vista mar" },
+        { "icone": "ac_unit", "texto": "ar-cond." }
+      ],
+      "carrossel": ["img/b19.jpg", "img/b02.jpg", "img/b06.jpg", "img/b12.jpg", "img/b05.jpg", "img/b07.jpg", "img/b04.jpg"],
+      "galeria": [
+        { "comodo": "Terraço e vista", "fotos": ["img/b19.jpg", "img/b01.jpg", "img/b02.jpg", "img/b04.jpg", "img/b15.jpg"] },
+        { "comodo": "Quartos", "fotos": ["img/b06.jpg", "img/b07.jpg", "img/b03.jpg", "img/b11.jpg", "img/b14.jpg"] },
+        { "comodo": "Sala", "fotos": ["img/b12.jpg", "img/b13.jpg", "img/b17.jpg", "img/b18.jpg"] },
+        { "comodo": "Cozinha", "fotos": ["img/b05.jpg", "img/b20.jpg", "img/b10.jpg", "img/b16.jpg"] },
+        { "comodo": "Banheiros", "fotos": ["img/b08.jpg", "img/b09.jpg"] }
+      ]
+    },
+    "apartamento": {
+      "nome": "Apartamento 2 quartos",
+      "curto": "Apartamento",
+      "tag": "Ideal p/ famílias",
+      "hospedes": 5,
+      "descricao": "Amplo e iluminado: quarto de casal, quarto com duas camas de solteiro, sala com sofá-cama e Smart TV e cozinha completa para os dias de praia.",
+      "chips": [
+        { "icone": "group", "texto": "até 5" },
+        { "icone": "king_bed", "texto": "1 casal" },
+        { "icone": "single_bed", "texto": "2 solteiro" },
+        { "icone": "weekend", "texto": "sofá-cama" },
+        { "icone": "tv", "texto": "Smart TV" }
+      ],
+      "carrossel": ["img/a03.jpg", "img/a10.jpg", "img/a09.jpg", "img/a04.jpg", "img/a11.jpg", "img/a01.jpg", "img/a07.jpg"],
+      "galeria": [
+        { "comodo": "Sala", "fotos": ["img/a03.jpg", "img/a09.jpg"] },
+        { "comodo": "Quartos", "fotos": ["img/a10.jpg", "img/a11.jpg", "img/a04.jpg", "img/a05.jpg"] },
+        { "comodo": "Cozinha", "fotos": ["img/a01.jpg", "img/a02.jpg"] },
+        { "comodo": "Banheiros", "fotos": ["img/a07.jpg", "img/a08.jpg", "img/a13.jpg"] },
+        { "comodo": "Circulação", "fotos": ["img/a06.jpg", "img/a12.jpg"] }
+      ]
+    }
+  },
+  "comparativo": [
+    { "item": "Perfeito para", "cobertura": "Casais e grupos que querem curtir o terraço", "apartamento": "Famílias com crianças" },
+    { "item": "Quartos", "cobertura": "2 quartos de casal", "apartamento": "1 casal + 1 com 2 solteiros" },
+    { "item": "Hóspedes", "cobertura": "até 5", "apartamento": "até 5" },
+    { "item": "Terraço privativo com rede", "cobertura": "sim", "apartamento": "não" },
+    { "item": "Vista para o mar", "cobertura": "sim", "apartamento": "não" },
+    { "item": "Ar-condicionado", "cobertura": "sim: nos quartos", "apartamento": "sim: quarto casal" },
+    { "item": "Cozinha completa", "cobertura": "sim", "apartamento": "sim" }
+  ],
+  "avaliacoes": {
+    "exemplo": true,
+    "categorias": [
+      { "nome": "Limpeza", "nota": 4.9 },
+      { "nome": "Localização", "nota": 4.8 },
+      { "nome": "Comunicação", "nota": 5.0 },
+      { "nome": "Custo-benefício", "nota": 4.8 }
+    ],
+    "depoimentos": [
+      { "nome": "Mariana", "unidade": "Cobertura", "data": "jan 2026", "texto": "A rede no terraço vendo o pôr do sol foi o ponto alto da viagem. Apartamento impecável e o anfitrião respondia tudo na hora." },
+      { "nome": "Rafael", "unidade": "Apartamento", "data": "fev 2026", "texto": "Fomos em 5 (2 adultos e 3 crianças) e coube todo mundo com conforto. Cozinha tinha tudo, deu pra economizar muito." },
+      { "nome": "Camila", "unidade": "Cobertura", "data": "dez 2025", "texto": "Tudo exatamente como nas fotos. Ar-condicionado nos quartos salvou no calor de janeiro. Já reservamos o próximo verão." },
+      { "nome": "João Paulo", "unidade": "Apartamento", "data": "mar 2026", "texto": "Localização ótima, dava pra ir a pé pra praia e pros restaurantes. Check-in super fácil." }
+    ]
+  },
+  "comodidades": [
+    { "icone": "bed", "texto": "Roupa de cama e toalhas" },
+    { "icone": "countertops", "texto": "Cozinha completa" },
+    { "icone": "ac_unit", "texto": "Ar-condicionado" },
+    { "icone": "wifi", "texto": "Wi-Fi" },
+    { "icone": "tv", "texto": "Smart TV" },
+    { "icone": "local_parking", "texto": "Estacionamento" },
+    { "icone": "kitchen", "texto": "Geladeira e micro-ondas" },
+    { "icone": "mode_fan", "texto": "Ventilador de teto" }
+  ],
+  "proximidades": [
+    { "icone": "shopping_cart", "nome": "Supermercado", "tempo": "3 min" },
+    { "icone": "restaurant", "nome": "Restaurantes e padaria", "tempo": "2 min" },
+    { "icone": "local_pharmacy", "nome": "Farmácia", "tempo": "4 min" }
+  ],
+  "faq": [
+    { "pergunta": "Como funciona a reserva direta? É seguro?", "resposta": "Você escolhe as datas aqui no site e envia seu pedido. A pousada confirma a disponibilidade e combina o pagamento com você pelo WhatsApp, com comprovante da reserva. Nada é cobrado no site." },
+    { "pergunta": "Qual a política de cancelamento?", "resposta": "Cancelamento com reembolso integral até 30 dias antes do check-in; 50% de reembolso entre 30 e 7 dias. Menos de 7 dias, o sinal não é devolvido, mas você pode remarcar a estadia (sujeito à disponibilidade)." },
+    { "pergunta": "Quais os horários de check-in e check-out?", "resposta": "Check-in a partir das {checkin} e check-out até as {checkout}. Precisa chegar antes ou sair mais tarde? Fale com a gente — sempre que possível a gente ajusta." },
+    { "pergunta": "Roupa de cama e toalhas estão incluídas?", "resposta": "Sim. Os apartamentos são entregues com camas feitas, toalhas de banho e itens básicos de cozinha. Só traga as toalhas de praia." },
+    { "pergunta": "Cabem 5 pessoas mesmo?", "resposta": "Sim. Cada apartamento recebe até 5 hóspedes (adultos e crianças), com 2 quartos e sofá-cama na sala." },
+    { "pergunta": "Tem estacionamento?", "resposta": "Sim! A Beach Route tem estacionamento para hóspedes — chegue de carro sem preocupação." },
+    { "pergunta": "Aceitam pets?", "resposta": "A confirmar com o anfitrião." },
+    { "pergunta": "A que distância fica da praia?", "resposta": "A {praia} da praia de Canasvieiras. Mercado, padaria e restaurantes também ficam a poucos minutos." }
+  ]
+}

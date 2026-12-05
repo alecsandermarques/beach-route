@@ -1,9 +1,26 @@
-(() => {
+(async () => {
   const C = window.POUSADA;
-  // teste local: ?mock usa a API simulada (api/ com MOCK=1) — só funciona em localhost
-  if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && new URLSearchParams(location.search).has("mock")) {
+  // teste local: ?local usa a API em localhost:8787 (Citin real ou simulado, conforme api/.dev.vars)
+  if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && /[?&](mock|local)\b/.test(location.search)) {
     C.motor = "citin";
-    C.citin = { api: "http://localhost:8787/v1", acomodacoes: { cobertura: "acm_MockCobertura001", apartamento: "acm_MockApartamento1" } };
+    C.citin = { ...(C.citin || {}), api: "http://localhost:8787/v1" };
+  }
+  const MOCK = C.motor === "citin" && /localhost:8787/.test((C.citin && C.citin.api) || "");
+
+  // =================================================================
+  //  CONTEÚDO EDITÁVEL (content.json, publicado pelo painel /admin)
+  // =================================================================
+  let CT = null;
+  try {
+    const src = `content.json?v=${Math.floor(Date.now() / 60000)}`;
+    const r = await fetch(src, { cache: "no-store" });
+    if (r.ok) CT = await r.json();
+  } catch (e) { console.warn("[conteudo] usando o padrão do HTML", e); }
+  const imgUrl = (p) => p;
+  if (CT) {
+    const g = CT.geral || {};
+    for (const k of ["nome", "tagline", "cidade", "whatsapp", "instagram", "instagramUsuario", "endereco", "mapsEmbed", "distanciaPraia", "checkin", "checkout", "avaliacao"]) if (g[k] !== undefined) C[k] = g[k];
+    for (const [u, x] of Object.entries(CT.unidades || {})) C.unidades[u] = { ...(C.unidades[u] || {}), nome: x.nome, curto: x.curto, hospedes: +x.hospedes || (C.unidades[u] || {}).hospedes || 5 };
   }
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -15,39 +32,35 @@
   // =================================================================
   //  FOTOS (por unidade e cômodo)
   // =================================================================
-  const FOTOS = {
+  let FOTOS = {
     cobertura: {
-      "Terraço e vista": ["b19", "b01", "b02", "b04", "b15"],
-      "Quartos": ["b06", "b07", "b03", "b11", "b14"],
-      "Sala": ["b12", "b13", "b17", "b18"],
-      "Cozinha": ["b05", "b20", "b10", "b16"],
-      "Banheiros": ["b08", "b09"],
+      "Terraço e vista": ["b19", "b01", "b02", "b04", "b15"], "Quartos": ["b06", "b07", "b03", "b11", "b14"],
+      "Sala": ["b12", "b13", "b17", "b18"], "Cozinha": ["b05", "b20", "b10", "b16"], "Banheiros": ["b08", "b09"],
     },
     apartamento: {
-      "Sala": ["a03", "a09"],
-      "Quartos": ["a10", "a11", "a04", "a05"],
-      "Cozinha": ["a01", "a02"],
-      "Banheiros": ["a07", "a08", "a13"],
-      "Circulação": ["a06", "a12"],
+      "Sala": ["a03", "a09"], "Quartos": ["a10", "a11", "a04", "a05"], "Cozinha": ["a01", "a02"],
+      "Banheiros": ["a07", "a08", "a13"], "Circulação": ["a06", "a12"],
     },
   };
-  const DESTAQUE = {
-    cobertura: ["b19", "b02", "b06", "b12", "b05", "b07", "b04"],
-    apartamento: ["a03", "a10", "a09", "a04", "a11", "a01", "a07"],
+  let DESTAQUE = { cobertura: ["b19", "b02", "b06", "b12", "b05", "b07", "b04"], apartamento: ["a03", "a10", "a09", "a04", "a11", "a01", "a07"] };
+  let TEXTO = {
+    cobertura: { tag: "Mais pedida", desc: "No topo do prédio, com terraço privativo, rede e vista para o mar e para a cidade. Dois quartos com ar-condicionado, sala com sofá-cama e cozinha equipada.",
+      chips: [["group", "até 5"], ["bed", "2 quartos"], ["deck", "terraço privativo"], ["water", "vista mar"], ["ac_unit", "ar-cond."]] },
+    apartamento: { tag: "Ideal p/ famílias", desc: "Amplo e iluminado: quarto de casal, quarto com duas camas de solteiro, sala com sofá-cama e Smart TV e cozinha completa para os dias de praia.",
+      chips: [["group", "até 5"], ["king_bed", "1 casal"], ["single_bed", "2 solteiro"], ["weekend", "sofá-cama"], ["tv", "Smart TV"]] },
   };
-  const TEXTO = {
-    cobertura: {
-      tag: "Mais pedida",
-      desc: "No topo do prédio, com terraço privativo, rede e vista para o mar e para a cidade. Dois quartos com ar-condicionado, sala com sofá-cama e cozinha equipada.",
-      chips: [["group", "até 5"], ["bed", "2 quartos"], ["deck", "terraço privativo"], ["water", "vista mar"], ["ac_unit", "ar-cond."]],
-    },
-    apartamento: {
-      tag: "Ideal p/ famílias",
-      desc: "Amplo e iluminado: quarto de casal, quarto com duas camas de solteiro, sala com sofá-cama e Smart TV e cozinha completa para os dias de praia.",
-      chips: [["group", "até 5"], ["king_bed", "1 casal"], ["single_bed", "2 solteiro"], ["weekend", "sofá-cama"], ["tv", "Smart TV"]],
-    },
-  };
-  const flat = (u) => Object.entries(FOTOS[u]).flatMap(([cat, fs]) => fs.map((f) => ({ src: `img/${f}.jpg`, id: f, cap: cat })));
+  // ids antigos ("b19") viram caminhos ("img/b19.jpg")
+  const P = (f) => (f.includes("/") ? f : `img/${f}.jpg`);
+  for (const u of Object.keys(FOTOS)) { for (const c of Object.keys(FOTOS[u])) FOTOS[u][c] = FOTOS[u][c].map(P); DESTAQUE[u] = DESTAQUE[u].map(P); }
+  if (CT && CT.unidades) {
+    FOTOS = {}; DESTAQUE = {}; TEXTO = {};
+    for (const [u, x] of Object.entries(CT.unidades)) {
+      FOTOS[u] = Object.fromEntries((x.galeria || []).filter((g) => g.fotos && g.fotos.length).map((g) => [g.comodo, g.fotos]));
+      DESTAQUE[u] = (x.carrossel && x.carrossel.length ? x.carrossel : Object.values(FOTOS[u]).flat()).slice(0, 12);
+      TEXTO[u] = { tag: x.tag, desc: x.descricao, chips: (x.chips || []).map((c) => [c.icone, c.texto]) };
+    }
+  }
+  const flat = (u) => Object.entries(FOTOS[u]).flatMap(([cat, fs]) => fs.map((f) => ({ src: imgUrl(f), id: f, cap: cat })));
   const total = (u) => flat(u).length;
 
   // =================================================================
@@ -65,7 +78,9 @@
 
   const CITIN = C.motor === "citin";
   const API = (C.citin && C.citin.api || "").replace(/\/+$/, "");
-  const ACM = (u) => C.citin && C.citin.acomodacoes && C.citin.acomodacoes[u];
+  // cada tipo do site pode ter vários quartos no Citin: [acm_…, acm_…] (o servidor junta o calendário e escolhe o quarto livre)
+  const ACMS = (u) => [].concat((C.citin && C.citin.acomodacoes && C.citin.acomodacoes[u]) || []).filter(Boolean);
+  const ACM = (u) => ACMS(u).join(",");
   const CAL = {};          // unidade → Map(data → noite do Citin) | "loading" | null
   const CAP = {};          // unidade → capacidade máxima (Citin)
   let PROP = null;         // dados da propriedade (Citin)
@@ -95,7 +110,7 @@
   async function loadCitinBasics() {
     try {
       const [a, p] = await Promise.all([api("/acomodacoes"), api("/propriedade")]);
-      if (a.ok) for (const [u, id] of Object.entries(C.citin.acomodacoes)) { const x = a.body.dados.find((d) => d.id === id); if (x) CAP[u] = x.capacidade.maxima; }
+      if (a.ok) for (const u of Object.keys(C.citin.acomodacoes)) { const xs = a.body.dados.filter((d) => ACMS(u).includes(d.id)); if (xs.length) CAP[u] = Math.max(...xs.map((x) => x.capacidade.maxima)); }
       if (p.ok) {
         PROP = p.body.dados;
         const h = (s) => (s || "").replace(/^0?(\d+):00$/, "$1h").replace(/^0?(\d+):(\d+)$/, "$1h$2");
@@ -145,6 +160,42 @@
               step: "datas", cot: null, idem: null, done: null, form: {} };
 
   // =================================================================
+  //  APLICAR CONTEÚDO (textos com *itálico* e **negrito**, listas, fotos)
+  // =================================================================
+  const escH = (t) => String(t == null ? "" : t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const md = (t, em = "text-wave", strong = "", br = "") => escH(t)
+    .replace(/\*\*(.+?)\*\*/g, `<strong${strong ? ` class="${strong}"` : ""}>$1</strong>`)
+    .replace(/\*(.+?)\*/g, `<em class="${em}">$1</em>`)
+    .replace(/\n/g, br === "sm" ? '<br class="hidden sm:block"/> ' : "<br/>");
+  const getPath = (o, path) => path.split(".").reduce((a, k) => (a == null ? a : a[k]), o);
+  const fill = (t) => String(t || "").replace(/\{checkin\}/g, C.checkin).replace(/\{checkout\}/g, C.checkout)
+    .replace(/\{praia\}/g, String(C.distanciaPraia || "").toLowerCase()).replace(/\{taxa\}/g, Math.round((C.taxaPlataforma || 0) * 100));
+  if (CT) {
+    $$("[data-c]").forEach((el) => {
+      const v = getPath(CT, el.dataset.c);
+      if (typeof v === "string") el.innerHTML = md(v, el.dataset.em || "text-wave", el.dataset.strong || "", el.dataset.br || "");
+    });
+    $$("[data-c-img]").forEach((im) => { const v = getPath(CT, im.dataset.cImg); if (v) im.src = imgUrl(v); });
+    $$("[data-unit-img]").forEach((im) => { const d = DESTAQUE[im.dataset.unitImg]; if (d && d[0]) im.src = imgUrl(d[0]); });
+    $$("[data-unit-curto]").forEach((e) => { const u = C.unidades[e.dataset.unitCurto]; if (u) e.textContent = u.curto; });
+    const ck = (t) => `<li class="flex items-center gap-1.5"><span class="ms text-[#9be3c1]">check_circle</span>${t}</li>`;
+    if (CT.destaques_topo) $("#heroPerks").innerHTML = CT.destaques_topo.map((t) => ck(md(t))).join("") + ck('<span data-praia></span> da praia');
+    if (CT.beneficios) $("#perksList").innerHTML = CT.beneficios.map((b) => `<div class="perk"><span class="ms">${escH(b.icone || "check")}</span><div><b>${md(fill(b.titulo))}</b><p>${md(fill(b.texto))}</p></div></div>`).join("");
+    if (CT.comparativo) {
+      const cell = (v) => { const t = String(v || "").trim(), m = t.match(/^(sim|não|nao)\s*:?\s*(.*)$/i);
+        if (!m) return `<div>${md(t)}</div>`;
+        return /^sim/i.test(m[1]) ? `<div><span class="ms yes">check_circle</span>${m[2] ? " " + md(m[2]) : ""}</div>` : `<div><span class="ms no">remove</span>${m[2] ? " " + md(m[2]) : ""}</div>`; };
+      $("#cmpRows").innerHTML = CT.comparativo.map((r) => `<div class="cmp-row"><div class="cmp-k">${md(r.item)}</div>${cell(r.cobertura)}${cell(r.apartamento)}</div>`).join("");
+    }
+    const av = CT.avaliacoes || {};
+    if (av.categorias) $("#ratingBars").innerHTML = av.categorias.map((c) => `<div class="bar"><span>${escH(c.nome)}</span><i style="--w:${Math.max(0, Math.min(100, (c.nota / 5) * 100))}%"></i><b>${Number(c.nota).toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</b></div>`).join("");
+    $("#reviewsExample").style.display = av.exemplo ? "" : "none";
+    if (av.depoimentos) $("#reviewsList").innerHTML = av.depoimentos.map((d) => `<figure class="review"><blockquote>“${escH(d.texto)}”</blockquote><figcaption><span class="avatar">${escH((d.nome || "?").trim()[0] || "?")}</span><div><b>${escH(d.nome)}</b><small>${escH([d.unidade, d.data].filter(Boolean).join(" · "))}</small></div></figcaption></figure>`).join("");
+    if (CT.comodidades) $("#amenList").innerHTML = CT.comodidades.map((c) => `<div class="amen"><span class="ms">${escH(c.icone || "check")}</span>${escH(c.texto)}</div>`).join("");
+    if (CT.proximidades) $("#nearList").innerHTML = `<li class="near"><span class="ms">beach_access</span><span>Praia</span><b data-praia></b></li>` + CT.proximidades.map((x) => `<li class="near"><span class="ms">${escH(x.icone || "place")}</span><span>${escH(x.nome)}</span><b>${escH(x.tempo)}</b></li>`).join("");
+  }
+
+  // =================================================================
   //  DADOS GLOBAIS
   // =================================================================
   $$("[data-nome]").forEach((e) => (e.textContent = C.nome));
@@ -189,7 +240,7 @@
     return `
     <article class="unit reveal" data-unit="${u}">
       <div class="car">
-        <div class="car-track">${imgs.map((f, i) => `<img src="img/${f}.jpg" alt="${U.nome} — foto ${i + 1}" loading="${i ? "lazy" : "eager"}" data-view="${u}" data-id="${f}"/>`).join("")}</div>
+        <div class="car-track">${imgs.map((f, i) => `<img src="${imgUrl(f)}" alt="${U.nome} — foto ${i + 1}" loading="${i ? "lazy" : "eager"}" data-view="${u}" data-id="${f}"/>`).join("")}</div>
         <span class="car-tag">${T.tag}</span>
         <span class="car-count">1/${imgs.length}</span>
         <button class="car-btn left-3 ms" data-car="-1" aria-label="Anterior">chevron_left</button>
@@ -254,7 +305,7 @@
     $("#galCats").innerHTML = catsHtml; $("#galCatsM").innerHTML = catsHtml;
     $("#galGrid").innerHTML = cats.map((c, i) => `
       <section class="gal-sec" id="gs${i}"><h4>${c}</h4>
-        <div class="gal-grid">${FOTOS[u][c].map((f) => `<button data-view="${u}" data-id="${f}"><img src="img/${f}.jpg" loading="lazy" alt="${c}"/></button>`).join("")}</div>
+        <div class="gal-grid">${FOTOS[u][c].map((f) => `<button data-view="${u}" data-id="${f}"><img src="${imgUrl(f)}" loading="lazy" alt="${c}"/></button>`).join("")}</div>
       </section>`).join("");
     $$(".gal-cats button").forEach((b) => (b.onclick = () => {
       $$(".gal-cats button").forEach((x) => x.classList.toggle("on", x.dataset.cat === b.dataset.cat));
@@ -337,7 +388,7 @@
   function renderTabs() {
     $("#unitTabs").innerHTML = Object.keys(FOTOS).map((u) => `
       <button class="unit-tab ${S.unit === u ? "on" : ""}" data-tab="${u}">
-        <img src="img/${DESTAQUE[u][0]}.jpg" alt=""/><span><b>${C.unidades[u].curto}</b><small><span class="tab-desde">desde </span>${fmtFrom(u)}/noite</small></span>
+        <img src="${imgUrl(DESTAQUE[u][0])}" alt=""/><span><b>${C.unidades[u].curto}</b><small><span class="tab-desde">desde </span>${fmtFrom(u)}/noite</small></span>
       </button>`).join("");
     $$("[data-tab]").forEach((b) => (b.onclick = () => {
       if (S.unit === b.dataset.tab) return;
@@ -623,7 +674,7 @@
       <div class="step-wrap">
         <button data-back class="step-back"><span class="ms">arrow_back</span>Alterar datas ou hóspedes</button>
         <div class="step-sum">
-          <img src="img/${DESTAQUE[S.unit][0]}.jpg" alt=""/>
+          <img src="${imgUrl(DESTAQUE[S.unit][0])}" alt=""/>
           <div class="min-w-0"><b>${U.nome}</b><span>${fmtShort(S.ci)} → ${fmtShort(S.co)} · ${q.n} noites · ${guestsTxt()}</span></div>
           <b class="step-total">${brl(q.total)}</b>
         </div>
@@ -656,7 +707,7 @@
     if (S.form.telefone.replace(/\D/g, "").length < 10) return bad("telefone", "Informe um WhatsApp com DDD.");
     if (S.form.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(S.form.email)) return bad("email", "Confira o e-mail.");
     const q = S.cot && S.cot.data; if (!q) { S.step = "datas"; return renderStep(); }
-    const payload = { idempotencyKey: S.idem, acomodacao: ACM(S.unit), entrada: S.ci, saida: S.co, adultos: S.g.ad, criancas: S.g.ages,
+    const payload = { idempotencyKey: S.idem, acomodacao: q.acomodacao || ACMS(S.unit)[0], entrada: S.ci, saida: S.co, adultos: S.g.ad, criancas: S.g.ages,
       hospede: { nome: S.form.nome, telefone: S.form.telefone, email: S.form.email || undefined }, observacoes: S.form.obs || undefined,
       totalEsperado: q.total, site: fd.get("site") || undefined };
     sending = true; setBusy(true);
@@ -792,7 +843,7 @@ Está disponível?`);
   // =================================================================
   //  FAQ (respostas EXEMPLO — validar com o anfitrião)
   // =================================================================
-  const faq = [
+  const faq = CT && CT.faq ? CT.faq.map((f) => [f.pergunta, f.resposta]) : [
     ["Como funciona a reserva direta? É seguro?", CITIN
       ? "Você escolhe as datas, vê o valor oficial na hora e faz uma pré-reserva aqui mesmo: as datas ficam seguras enquanto a pousada confirma (em até 24 horas). Você não paga nada no site: a Eliane combina o pagamento com você pelo WhatsApp e envia o comprovante."
       : "Você escolhe as datas aqui, envia o pedido e a Eliane confirma a disponibilidade pelo WhatsApp. Para garantir, pedimos um sinal via Pix ou cartão e enviamos o comprovante de reserva. O restante é pago antes do check-in."],
@@ -804,7 +855,7 @@ Está disponível?`);
     ["Aceitam pets?", "A confirmar com o anfitrião."],
     ["A que distância fica da praia?", `A ${C.distanciaPraia.toLowerCase()} da praia de Canasvieiras. Mercado, padaria e restaurantes também ficam a poucos minutos.`],
   ];
-  $("#faqList").innerHTML = faq.map(([q, a], i) => `<details class="faq" ${i === 0 ? "open" : ""}><summary>${q}<span class="ms">add</span></summary><p>${a}</p></details>`).join("");
+  $("#faqList").innerHTML = faq.map(([q, a], i) => `<details class="faq" ${i === 0 ? "open" : ""}><summary>${md(fill(q))}<span class="ms">add</span></summary><p>${md(fill(a))}</p></details>`).join("");
 
   // =================================================================
   //  ANIMAÇÕES DE ENTRADA

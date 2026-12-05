@@ -54,7 +54,13 @@ window.POUSADA = {
   motor: "whatsapp",
   citin: {
     api: "",                                   // URL do Worker, ex.: https://beach-route-api.<conta>.workers.dev/v1
-    acomodacoes: { cobertura: "", apartamento: "" }, // ids acm_… (Citin → Configurações → Integrações)
+    // quartos do Citin vendidos em cada tipo do site (o servidor mostra o tipo livre se QUALQUER quarto
+    // estiver livre e reserva o mais barato). ⚠️ A CONFIRMAR com o Gabriel: quais quartos são cobertura.
+    acomodacoes: {
+      cobertura:   ["acm_ByK72iLYxPYnbZtw", "acm_7sY8UypRth3qVNRS"],             // 301, 302
+      apartamento: ["acm_fvsEGGkZPXsEchju", "acm_yUSfbpZEty6gQ9xY", "acm_6ivGUhdQatBABUKa", "acm_sEh2xf7xydSe8xQc", // 101–104
+                    "acm_3ZCTYC8iXd2syxVJ", "acm_ZSwwkvantfdmdRC9", "acm_CHRkPrSE5kdEnLH6", "acm_XvMESjkKf6xyGvJr"], // 201–204
+    },
   },
   cloudbeds: { codigo: "XXXXXX", host: "hotels.cloudbeds.com" },
   customUrl: "",

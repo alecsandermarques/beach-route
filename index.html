@@ -40,8 +40,8 @@ tailwind.config = { theme: { extend: {
             sand:"#fdf9f4", "sand-2":"#f7efe5", "sand-3":"#f2dfcc", taupe:"#6c5b4d", ink:"#1c1c18", muted:"#5b5f66", ok:"#2f7d5b" },
   fontFamily: { serif:["Playfair Display","serif"], sans:["Plus Jakarta Sans","sans-serif"] } } } };
 </script>
-<link rel="stylesheet" href="styles.css?v=5"/>
-<script src="config.js?v=5"></script>
+<link rel="stylesheet" href="styles.css?v=6"/>
+<script src="config.js?v=6"></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"LodgingBusiness","name":"Beach Route Canas","image":"https://alecsandermarques.github.io/beach-route/img/og.jpg","url":"https://alecsandermarques.github.io/beach-route/","telephone":"+55 48 99133-7746",
 "address":{"@type":"PostalAddress","streetAddress":"R. Hypólito Gregório Pereira, 595","addressLocality":"Florianópolis","addressRegion":"SC","addressCountry":"BR"},
@@ -53,7 +53,7 @@ tailwind.config = { theme: { extend: {
 <!-- ================= HEADER ================= -->
 <header id="hdr" class="fixed top-0 inset-x-0 z-40 transition-all duration-300">
   <div class="h-[72px] max-w-7xl mx-auto px-5 lg:px-8 flex items-center justify-between gap-6">
-    <a href="#" class="flex items-center gap-2.5 shrink-0"><img src="img/logo.png" alt="Beach Route" class="w-11 h-11 rounded-full shadow-sm"/><span class="leading-none"><span class="block font-serif text-[21px] tracking-tight" data-nome></span><span class="block text-[10px] font-bold tracking-[.18em] uppercase opacity-70 mt-1">Canasvieiras · Floripa</span></span></a>
+    <a href="#" class="flex items-center gap-2.5 shrink-0"><img src="img/logo.png" alt="Beach Route" class="w-11 h-11 rounded-full shadow-sm"/><span class="leading-none"><span class="block font-serif text-[21px] tracking-tight" data-nome></span><span class="block text-[10px] font-bold tracking-[.18em] uppercase opacity-70 mt-1" data-c="geral.tagline">Canasvieiras · Floripa</span></span></a>
     <nav class="hidden lg:flex items-center gap-1 text-[14px] font-medium">
       <a href="#acomodacoes" class="navlink">Acomodações</a>
       <a href="#avaliacoes" class="navlink">Avaliações</a>
@@ -71,16 +71,16 @@ tailwind.config = { theme: { extend: {
 
 <!-- ================= HERO ================= -->
 <section class="hero relative min-h-[100svh] flex flex-col justify-end text-white overflow-hidden">
-  <img src="img/b02.jpg" alt="Vista da cobertura da Beach Route em Canasvieiras" class="hero-img absolute inset-0 w-full h-full object-cover scale-105 hero-zoom" fetchpriority="high"/>
+  <img src="img/b02.jpg" data-c-img="textos.hero_foto" alt="Vista da cobertura da Beach Route em Canasvieiras" class="hero-img absolute inset-0 w-full h-full object-cover scale-105 hero-zoom" fetchpriority="high"/>
   <div class="absolute inset-0 bg-gradient-to-t from-primary-dark via-primary-dark/40 to-primary-dark/30"></div>
 
   <div class="relative w-full max-w-7xl mx-auto px-5 lg:px-8 pt-24 sm:pt-32 pb-6 sm:pb-8">
     <a href="#avaliacoes" data-rating-badge class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md text-[13px] font-semibold mb-4 sm:mb-6 hover:bg-white/25 transition">
       <span class="text-[#ffcf5c]">★★★★★</span><span data-rating-text></span>
     </a>
-    <p class="hidden sm:block text-[12px] font-bold tracking-[.2em] uppercase text-sun mb-3">Pousada Beach Route · Canasvieiras</p>
-    <h1 class="font-serif text-[44px] leading-[1.02] sm:text-6xl lg:text-[84px] max-w-4xl tracking-tight">Sua base perfeita<br class="hidden sm:block"/> <em class="text-sand-3">em Floripa</em>.</h1>
-    <p class="mt-4 sm:mt-5 text-[17px] sm:text-lg md:text-xl max-w-xl text-white/85 leading-relaxed">Apartamentos a poucos passos da praia de Canasvieiras<span class="hidden sm:inline">, com cozinha completa, Wi-Fi e estacionamento</span>. Reserve <strong class="text-white">direto com a Eliane e o Anderson</strong>, sem taxa.</p>
+    <p class="hidden sm:block text-[12px] font-bold tracking-[.2em] uppercase text-sun mb-3" data-c="textos.hero_kicker">Pousada Beach Route · Canasvieiras</p>
+    <h1 class="font-serif text-[44px] leading-[1.02] sm:text-6xl lg:text-[84px] max-w-4xl tracking-tight" data-c="textos.hero_titulo" data-em="text-sand-3" data-br="sm">Sua base perfeita<br class="hidden sm:block"/> <em class="text-sand-3">em Floripa</em>.</h1>
+    <p class="mt-4 sm:mt-5 text-[17px] sm:text-lg md:text-xl max-w-xl text-white/85 leading-relaxed" data-c="textos.hero_sub" data-strong="text-white">Apartamentos a poucos passos da praia de Canasvieiras<span class="hidden sm:inline">, com cozinha completa, Wi-Fi e estacionamento</span>. Reserve <strong class="text-white">direto com a Eliane e o Anderson</strong>, sem taxa.</p>
 
     <!-- Booking bar -->
     <button data-open-cal class="sm:hidden mt-6 w-full bg-white text-ink rounded-[24px] p-2 pl-4 flex items-center gap-2.5 shadow-[0_30px_80px_-20px_rgba(0,0,0,.5)] text-left">
@@ -97,7 +97,7 @@ tailwind.config = { theme: { extend: {
       </button>
     </div>
 
-    <ul class="hero-perks mt-5 sm:mt-6 flex sm:flex-wrap gap-x-6 gap-y-2 text-[14px] text-white/85">
+    <ul id="heroPerks" class="hero-perks mt-5 sm:mt-6 flex sm:flex-wrap gap-x-6 gap-y-2 text-[14px] text-white/85">
       <li class="flex items-center gap-1.5"><span class="ms text-[#9be3c1]">check_circle</span>Sem taxa de plataforma</li>
       <li class="flex items-center gap-1.5"><span class="ms text-[#9be3c1]">check_circle</span>Estacionamento</li>
       <li class="flex items-center gap-1.5"><span class="ms text-[#9be3c1]">check_circle</span>Atendimento direto pelo WhatsApp</li>
@@ -111,28 +111,29 @@ tailwind.config = { theme: { extend: {
 <section id="acomodacoes" class="max-w-7xl mx-auto px-5 lg:px-8 pt-16 md:pt-24 pb-10">
   <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
     <div class="max-w-2xl">
-      <p class="eyebrow mb-3">Escolha o seu</p>
-      <h2 class="h2">Apartamentos aconchegantes,<br/><em class="text-wave">cuidados como se fossem nossos.</em></h2>
+      <p class="eyebrow mb-3" data-c="textos.acom_eyebrow">Escolha o seu</p>
+      <h2 class="h2" data-c="textos.acom_titulo">Apartamentos aconchegantes,<br/><em class="text-wave">cuidados como se fossem nossos.</em></h2>
     </div>
-    <p class="text-muted max-w-sm">Opções de 1 e 2 quartos para casais e famílias, todas com cozinha completa. A queridinha? A <strong class="text-ink">cobertura com terraço e rede</strong>.</p>
+    <p class="text-muted max-w-sm" data-c="textos.acom_sub" data-strong="text-ink">Opções de 1 e 2 quartos para casais e famílias, todas com cozinha completa. A queridinha? A <strong class="text-ink">cobertura com terraço e rede</strong>.</p>
   </div>
   <div id="units" class="grid lg:grid-cols-2 gap-8"></div>
   <div class="mt-8 rounded-3xl border-2 border-dashed border-primary/15 p-6 md:p-8 flex flex-col md:flex-row items-center justify-between gap-5 reveal">
-    <div class="flex items-center gap-4"><span class="ms text-4xl text-wave hidden sm:inline">bedroom_parent</span><div><p class="font-serif text-2xl text-primary">Viajando a dois?</p><p class="text-muted">Também temos <b>apartamentos de 1 quarto</b> (Standard e Deluxe) com cozinha completa e cama de casal.</p></div></div>
+    <div class="flex items-center gap-4"><span class="ms text-4xl text-wave hidden sm:inline">bedroom_parent</span><div><p class="font-serif text-2xl text-primary" data-c="textos.umquarto_titulo">Viajando a dois?</p><p class="text-muted" data-c="textos.umquarto_texto">Também temos <b>apartamentos de 1 quarto</b> (Standard e Deluxe) com cozinha completa e cama de casal.</p></div></div>
     <a data-wa="Olá! Vim pelo site e quero saber dos apartamentos de 1 quarto." target="_blank" rel="noopener" class="btn-primary shrink-0 w-full md:w-auto"><span class="ms">chat</span> Consultar 1 quarto</a>
   </div>
 </section>
 
 <!-- Comparativo -->
 <section class="max-w-4xl mx-auto px-4 sm:px-5 lg:px-8 py-14 reveal">
-  <h3 class="font-serif text-3xl md:text-4xl text-primary text-center mb-2">Qual é o ideal para você?</h3>
+  <h3 class="font-serif text-3xl md:text-4xl text-primary text-center mb-2" data-c="textos.comparativo_titulo">Qual é o ideal para você?</h3>
   <p class="text-center text-muted mb-8">Compare lado a lado e escolha o seu.</p>
   <div class="cmp">
     <div class="cmp-head">
       <div class="cmp-blank"></div>
-      <button data-gallery="cobertura" class="cmp-unit"><img src="img/b19.jpg" alt=""/><span>Cobertura</span></button>
-      <button data-gallery="apartamento" class="cmp-unit"><img src="img/a03.jpg" alt=""/><span>Apartamento</span></button>
+      <button data-gallery="cobertura" class="cmp-unit"><img src="img/b19.jpg" alt="" data-unit-img="cobertura"/><span data-unit-curto="cobertura">Cobertura</span></button>
+      <button data-gallery="apartamento" class="cmp-unit"><img src="img/a03.jpg" alt="" data-unit-img="apartamento"/><span data-unit-curto="apartamento">Apartamento</span></button>
     </div>
+    <div id="cmpRows">
     <div class="cmp-row"><div class="cmp-k">Perfeito para</div><div>Casais e grupos que querem curtir o terraço</div><div>Famílias com crianças</div></div>
     <div class="cmp-row"><div class="cmp-k">Quartos</div><div>2 quartos de casal</div><div>1 casal + 1 com 2 solteiros</div></div>
     <div class="cmp-row"><div class="cmp-k">Hóspedes</div><div>até 5</div><div>até 5</div></div>
@@ -140,6 +141,7 @@ tailwind.config = { theme: { extend: {
     <div class="cmp-row"><div class="cmp-k">Vista para o mar</div><div><span class="ms yes">check_circle</span></div><div><span class="ms no">remove</span></div></div>
     <div class="cmp-row"><div class="cmp-k">Ar-condicionado</div><div><span class="ms yes">check_circle</span> nos quartos</div><div><span class="ms yes">check_circle</span> quarto casal</div></div>
     <div class="cmp-row"><div class="cmp-k">Cozinha completa</div><div><span class="ms yes">check_circle</span></div><div><span class="ms yes">check_circle</span></div></div>
+    </div>
     <div class="cmp-row cmp-price"><div class="cmp-k">Diária a partir de</div><div data-from="cobertura"></div><div data-from="apartamento"></div></div>
     <div class="cmp-row cmp-cta"><div class="cmp-k hidden sm:block"></div>
       <div><button data-book-unit="cobertura" class="btn-accent w-full !px-3 !py-3 !text-[14px]">Ver datas</button></div>
@@ -153,10 +155,10 @@ tailwind.config = { theme: { extend: {
   <div class="max-w-7xl mx-auto px-5 lg:px-8 py-20 grid lg:grid-cols-12 gap-10 items-center">
     <div class="lg:col-span-4 reveal">
       <p class="eyebrow !text-sun mb-3">Reserva direta</p>
-      <h2 class="font-serif text-4xl md:text-5xl leading-tight">Mesmo apê.<br/><em class="text-sun">Preço melhor.</em></h2>
-      <p class="mt-4 text-white/70">Nas plataformas você paga a taxa de serviço delas. Aqui o valor vai direto para quem cuida do seu apartamento: a Eliane e o Anderson.</p>
+      <h2 class="font-serif text-4xl md:text-5xl leading-tight" data-c="textos.direta_titulo" data-em="text-sun">Mesmo apê.<br/><em class="text-sun">Preço melhor.</em></h2>
+      <p class="mt-4 text-white/70" data-c="textos.direta_texto">Nas plataformas você paga a taxa de serviço delas. Aqui o valor vai direto para quem cuida do seu apartamento: a Eliane e o Anderson.</p>
     </div>
-    <div class="lg:col-span-8 grid sm:grid-cols-2 gap-4 reveal">
+    <div id="perksList" class="lg:col-span-8 grid sm:grid-cols-2 gap-4 reveal">
       <div class="perk"><span class="ms">savings</span><div><b>Economize ~<span data-taxa></span>%</b><p>Sem a taxa de serviço cobrada pelas plataformas de reserva.</p></div></div>
       <div class="perk"><span class="ms">support_agent</span><div><b>Fale com os anfitriões</b><p>Dúvidas, horários e pedidos especiais resolvidos na hora pelo WhatsApp.</p></div></div>
       <div class="perk"><span class="ms">payments</span><div><b>Pix ou cartão</b><p>Sinal para garantir as datas e o restante antes do check-in.</p></div></div>
@@ -169,18 +171,18 @@ tailwind.config = { theme: { extend: {
 <section class="max-w-7xl mx-auto px-5 lg:px-8 pt-16 md:pt-24">
   <div class="grid lg:grid-cols-12 gap-10 items-center bg-sand-2 rounded-[36px] p-6 md:p-12 reveal">
     <div class="lg:col-span-5 relative">
-      <img src="img/b14.jpg" alt="Quarto preparado para o hóspede" class="rounded-3xl w-full h-80 object-cover"/>
+      <img src="img/b14.jpg" data-c-img="textos.anfitrioes_foto" alt="Beach Route" class="rounded-3xl w-full h-80 object-cover"/>
       <div class="absolute -bottom-5 -right-3 md:-right-6 bg-white rounded-2xl shadow-xl px-5 py-4 flex items-center gap-3">
-        <img src="img/logo.png" alt="" class="w-12 h-12 rounded-full"/><div><b class="text-primary block">Anderson &amp; Eliane</b><small class="text-muted">seus anfitriões</small></div>
+        <img src="img/logo.png" alt="" class="w-12 h-12 rounded-full"/><div><b class="text-primary block" data-c="textos.anfitrioes_nomes">Anderson &amp; Eliane</b><small class="text-muted">seus anfitriões</small></div>
       </div>
     </div>
     <div class="lg:col-span-7">
       <p class="eyebrow mb-3">Seus anfitriões</p>
-      <h2 class="h2">Aqui você não é só hóspede. <em class="text-wave">É da família.</em></h2>
-      <p class="text-lg text-taupe leading-relaxed mt-5">A Beach Route é tocada pelo <strong>Anderson</strong> e pela <strong>Eliane</strong>, que recebem cada hóspede pessoalmente. Precisa de dica de praia, restaurante ou passeio em Floripa? É só chamar — eles adoram ajudar.</p>
+      <h2 class="h2" data-c="textos.anfitrioes_titulo">Aqui você não é só hóspede. <em class="text-wave">É da família.</em></h2>
+      <p class="text-lg text-taupe leading-relaxed mt-5" data-c="textos.anfitrioes_texto">A Beach Route é tocada pelo <strong>Anderson</strong> e pela <strong>Eliane</strong>, que recebem cada hóspede pessoalmente. Precisa de dica de praia, restaurante ou passeio em Floripa? É só chamar — eles adoram ajudar.</p>
       <div class="mt-7 flex flex-wrap gap-3">
-        <a data-wa="Olá, Eliane! Vim pelo site da Beach Route." target="_blank" rel="noopener" class="btn-primary flex-1 sm:flex-none"><span class="ms">chat</span> Falar com a Eliane</a>
-        <a data-ig target="_blank" rel="noopener" class="flex-1 sm:flex-none justify-center px-6 py-4 rounded-full border border-primary/20 font-bold text-primary text-[15px] inline-flex items-center gap-2 hover:bg-white"><span class="ms">photo_camera</span> @beachroutefloripa</a>
+        <a data-wa="Olá, Eliane! Vim pelo site da Beach Route." target="_blank" rel="noopener" class="btn-primary flex-1 sm:flex-none"><span class="ms">chat</span> <span data-c="textos.anfitrioes_botao">Falar com a Eliane</span></a>
+        <a data-ig target="_blank" rel="noopener" class="flex-1 sm:flex-none justify-center px-6 py-4 rounded-full border border-primary/20 font-bold text-primary text-[15px] inline-flex items-center gap-2 hover:bg-white"><span class="ms">photo_camera</span> <span data-c="geral.instagramUsuario">@beachroutefloripa</span></a>
       </div>
     </div>
   </div>
@@ -191,20 +193,20 @@ tailwind.config = { theme: { extend: {
   <div class="grid lg:grid-cols-12 gap-10">
     <div class="lg:col-span-4 reveal">
       <p class="eyebrow mb-3">Avaliações</p>
-      <h2 class="h2">Quem vem, <em class="text-wave">volta</em>.</h2>
+      <h2 class="h2" data-c="textos.avaliacoes_titulo">Quem vem, <em class="text-wave">volta</em>.</h2>
       <div class="mt-8 flex items-end gap-3" data-rating-block>
         <span class="font-serif text-7xl text-primary leading-none" data-rating-nota></span>
         <div class="pb-2"><div class="text-[#e8a73a] text-xl">★★★★★</div><p class="text-sm text-muted" data-rating-total></p></div>
       </div>
-      <div class="mt-6 space-y-2 text-sm">
+      <div id="ratingBars" class="mt-6 space-y-2 text-sm">
         <div class="bar"><span>Limpeza</span><i style="--w:98%"></i><b>4,9</b></div>
         <div class="bar"><span>Localização</span><i style="--w:96%"></i><b>4,8</b></div>
         <div class="bar"><span>Comunicação</span><i style="--w:100%"></i><b>5,0</b></div>
         <div class="bar"><span>Custo-benefício</span><i style="--w:96%"></i><b>4,8</b></div>
       </div>
-      <p class="text-[11px] text-muted/70 mt-3">EXEMPLO — trocar por avaliações reais</p>
+      <p id="reviewsExample" class="text-[11px] text-muted/70 mt-3">EXEMPLO — trocar por avaliações reais</p>
     </div>
-    <div class="lg:col-span-8 reviews reveal">
+    <div id="reviewsList" class="lg:col-span-8 reviews reveal">
       <figure class="review"><blockquote>“A rede no terraço vendo o pôr do sol foi o ponto alto da viagem. Apartamento impecável e o anfitrião respondia tudo na hora.”</blockquote><figcaption><span class="avatar">M</span><div><b>Mariana</b><small>Cobertura · jan 2026</small></div></figcaption></figure>
       <figure class="review"><blockquote>“Fomos em 5 (2 adultos e 3 crianças) e coube todo mundo com conforto. Cozinha tinha tudo, deu pra economizar muito.”</blockquote><figcaption><span class="avatar">R</span><div><b>Rafael</b><small>Apartamento · fev 2026</small></div></figcaption></figure>
       <figure class="review"><blockquote>“Tudo exatamente como nas fotos. Ar-condicionado nos quartos salvou no calor de janeiro. Já reservamos o próximo verão.”</blockquote><figcaption><span class="avatar">C</span><div><b>Camila</b><small>Cobertura · dez 2025</small></div></figcaption></figure>
@@ -215,14 +217,14 @@ tailwind.config = { theme: { extend: {
 
 <!-- ================= TERRAÇO (destaque emocional) ================= -->
 <section class="relative h-[80vh] min-h-[520px] overflow-hidden">
-  <img src="img/b19.jpg" alt="Terraço da cobertura" class="absolute inset-0 w-full h-full object-cover" data-parallax/>
+  <img src="img/b19.jpg" data-c-img="textos.terraco_foto" alt="Terraço da cobertura" class="absolute inset-0 w-full h-full object-cover"/>
   <div class="absolute inset-0 bg-gradient-to-r from-primary-dark/85 via-primary-dark/40 to-transparent"></div>
   <div class="relative h-full max-w-7xl mx-auto px-5 lg:px-8 flex items-center">
     <div class="max-w-lg text-white reveal">
-      <p class="eyebrow !text-sun mb-3">O terraço da cobertura</p>
-      <h2 class="font-serif text-4xl md:text-6xl leading-tight">Seu fim de tarde <em class="text-sand-3">já tem lugar marcado</em>.</h2>
-      <p class="mt-5 text-white/80 text-lg">Rede, brisa do mar e o céu mudando de cor. Um terraço inteiro só para você, no topo do prédio.</p>
-      <button data-book-unit="cobertura" class="mt-8 btn-accent">Quero a cobertura <span class="ms">arrow_forward</span></button>
+      <p class="eyebrow !text-sun mb-3" data-c="textos.terraco_eyebrow">O terraço da cobertura</p>
+      <h2 class="font-serif text-4xl md:text-6xl leading-tight" data-c="textos.terraco_titulo" data-em="text-sand-3">Seu fim de tarde <em class="text-sand-3">já tem lugar marcado</em>.</h2>
+      <p class="mt-5 text-white/80 text-lg" data-c="textos.terraco_texto">Rede, brisa do mar e o céu mudando de cor. Um terraço inteiro só para você, no topo do prédio.</p>
+      <button data-book-unit="cobertura" class="mt-8 btn-accent"><span data-c="textos.terraco_botao">Quero a cobertura</span> <span class="ms">arrow_forward</span></button>
     </div>
   </div>
 </section>
@@ -231,10 +233,10 @@ tailwind.config = { theme: { extend: {
 <section id="comodidades" class="max-w-7xl mx-auto px-5 lg:px-8 py-16 md:py-24">
   <div class="text-center max-w-2xl mx-auto mb-14 reveal">
     <p class="eyebrow justify-center mb-3">Comodidades</p>
-    <h2 class="h2">Chegue só com a <em class="text-wave">roupa de praia</em>.</h2>
+    <h2 class="h2" data-c="textos.comodidades_titulo">Chegue só com a <em class="text-wave">roupa de praia</em>.</h2>
   </div>
   <!-- EXEMPLO: confirmar cada item -->
-  <div class="grid grid-cols-2 md:grid-cols-4 gap-3 reveal">
+  <div id="amenList" class="grid grid-cols-2 md:grid-cols-4 gap-3 reveal">
     <div class="amen"><span class="ms">bed</span>Roupa de cama e toalhas</div>
     <div class="amen"><span class="ms">countertops</span>Cozinha completa</div>
     <div class="amen"><span class="ms">ac_unit</span>Ar-condicionado</div>
@@ -251,10 +253,10 @@ tailwind.config = { theme: { extend: {
   <div class="max-w-7xl mx-auto px-5 lg:px-8 py-16 md:py-24 grid lg:grid-cols-12 gap-10 items-center">
     <div class="lg:col-span-5 reveal">
       <p class="eyebrow mb-3">Localização</p>
-      <h2 class="h2">No coração de Canasvieiras. <em class="text-wave">Pertinho do mar.</em></h2>
+      <h2 class="h2" data-c="textos.local_titulo">No coração de Canasvieiras. <em class="text-wave">Pertinho do mar.</em></h2>
       <p class="text-muted mt-4 mb-6" data-endereco></p>
       <!-- EXEMPLO: trocar por pontos reais -->
-      <ul class="space-y-3">
+      <ul id="nearList" class="space-y-3">
         <li class="near"><span class="ms">beach_access</span><span>Praia</span><b data-praia></b></li>
         <li class="near"><span class="ms">shopping_cart</span><span>Supermercado</span><b>3 min</b></li>
         <li class="near"><span class="ms">restaurant</span><span>Restaurantes e padaria</span><b>2 min</b></li>
@@ -270,7 +272,7 @@ tailwind.config = { theme: { extend: {
 
 <!-- ================= FAQ ================= -->
 <section id="faq" class="max-w-3xl mx-auto px-5 lg:px-8 py-16 md:py-24">
-  <div class="text-center mb-12 reveal"><p class="eyebrow justify-center mb-3">Dúvidas</p><h2 class="h2">Antes de reservar</h2></div>
+  <div class="text-center mb-12 reveal"><p class="eyebrow justify-center mb-3">Dúvidas</p><h2 class="h2" data-c="textos.faq_titulo">Antes de reservar</h2></div>
   <div class="space-y-3 reveal" id="faqList"></div>
   <p class="text-center mt-10 text-muted">Não achou sua resposta? <a data-wa="Olá! Tenho uma dúvida sobre a reserva." target="_blank" rel="noopener" class="text-primary font-semibold underline decoration-accent decoration-2 underline-offset-4">Pergunte no WhatsApp</a></p>
 </section>
@@ -281,9 +283,9 @@ tailwind.config = { theme: { extend: {
     <img src="img/b04.jpg" alt="" class="absolute inset-0 w-full h-full object-cover"/>
     <div class="absolute inset-0 bg-primary-dark/80"></div>
     <div class="relative text-center text-white px-6 py-20 md:py-28">
-      <p class="eyebrow justify-center !text-sun mb-4">Poucas unidades, muita procura</p>
-      <h2 class="font-serif text-4xl md:text-6xl leading-tight max-w-3xl mx-auto">Quando o verão lota, <em class="text-sand-3">lota</em>.</h2>
-      <p class="mt-5 text-white/75 max-w-lg mx-auto">Veja agora as datas livres e o preço final da sua estadia — leva menos de um minuto.</p>
+      <p class="eyebrow justify-center !text-sun mb-4" data-c="textos.cta_eyebrow">Poucas unidades, muita procura</p>
+      <h2 class="font-serif text-4xl md:text-6xl leading-tight max-w-3xl mx-auto" data-c="textos.cta_titulo" data-em="text-sand-3">Quando o verão lota, <em class="text-sand-3">lota</em>.</h2>
+      <p class="mt-5 text-white/75 max-w-lg mx-auto" data-c="textos.cta_texto">Veja agora as datas livres e o preço final da sua estadia — leva menos de um minuto.</p>
       <div class="mt-9 flex flex-col sm:flex-row gap-3 justify-center">
         <button data-open-cal class="btn-accent">Ver datas disponíveis <span class="ms">calendar_month</span></button>
         <a data-wa="Olá! Vim pelo site e quero reservar." target="_blank" rel="noopener" class="btn-ghost"><span class="ms">chat</span> Falar no WhatsApp</a>
@@ -294,7 +296,7 @@ tailwind.config = { theme: { extend: {
 
 <footer class="border-t border-black/5">
   <div class="max-w-7xl mx-auto px-5 lg:px-8 py-12 grid md:grid-cols-4 gap-8 text-sm text-muted">
-    <div class="md:col-span-2"><a class="flex items-center gap-3 font-serif text-2xl text-primary"><img src="img/logo.png" alt="" class="w-12 h-12 rounded-full"/><span data-nome></span></a><p class="mt-3 max-w-xs">Pousada e apartamentos de temporada a poucos passos da praia de Canasvieiras.</p><p class="mt-2 max-w-xs" data-endereco></p><p class="mt-3 text-xs">Também em <b>Cachoeira do Bom Jesus</b> — <a data-wa="Olá! Quero saber da Beach Route Cachoeira." target="_blank" rel="noopener" class="underline">consulte</a>.</p></div>
+    <div class="md:col-span-2"><a class="flex items-center gap-3 font-serif text-2xl text-primary"><img src="img/logo.png" alt="" class="w-12 h-12 rounded-full"/><span data-nome></span></a><p class="mt-3 max-w-xs" data-c="textos.rodape_texto">Pousada e apartamentos de temporada a poucos passos da praia de Canasvieiras.</p><p class="mt-2 max-w-xs" data-endereco></p><p class="mt-3 text-xs" data-c="textos.rodape_extra">Também em <b>Cachoeira do Bom Jesus</b> — consulte pelo WhatsApp.</p></div>
     <div class="space-y-2"><p class="font-semibold text-ink">Contato</p><a data-wa="Olá! Vim pelo site." target="_blank" rel="noopener" class="block hover:text-primary">WhatsApp · <span data-fone></span></a><a data-ig target="_blank" rel="noopener" class="block hover:text-primary">Instagram</a></div>
     <div class="space-y-2"><p class="font-semibold text-ink">Horários</p><p>Check-in a partir das <span data-checkin></span></p><p>Check-out até as <span data-checkout></span></p></div>
   </div>
@@ -392,6 +394,6 @@ tailwind.config = { theme: { extend: {
 </div>
 
 <div id="toast" class="toast"></div>
-<script src="app.js?v=5"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>
